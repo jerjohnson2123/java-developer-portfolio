@@ -1,0 +1,114 @@
+
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author jerjo
+ */
+public class Income
+{
+    //Attributes
+    private int incomeID;
+    private String iName;
+    private double iAmount;
+    private LocalDate iDate;
+    private String iOccurrence;
+    private double pCheck;
+    
+    //Constructors
+    public Income()
+    {
+        incomeID = 0;
+        iName = "Unknown";
+        iAmount = 0.0;
+        iDate = null;
+        iOccurrence = "";
+        pCheck = 0.0;
+    }
+    
+    public Income(int incomeID, String iName, double iAmount, LocalDate iDate, String iOccurrence, double pCheck)
+    {
+        this.incomeID = incomeID;
+        this.iName = iName;
+        this.iAmount = iAmount;
+        this.iDate = iDate;
+        this.iOccurrence = iOccurrence;
+        this.pCheck = pCheck;
+    }
+    
+    //Behaviors
+    @Override
+    public String toString()
+    {
+        return iName;   //Only show the cusotmer's name
+    }
+    
+    //Getters and Setters
+
+    public int getIncomeID()
+    {
+        return incomeID;
+    }
+
+    public void setIncomeID(int incomeID)
+    {
+        this.incomeID = incomeID;
+    }
+
+    public String getiName()
+    {
+        return iName;
+    }
+
+    public void setiName(String iName)
+    {
+        this.iName = iName;
+    }
+
+    public double getiAmount()
+    {
+        return iAmount;
+    }
+
+    public void setiAmount(double iAmount)
+    {
+        this.iAmount = iAmount;
+    }
+
+    public LocalDate getiDate()
+    {
+        return iDate;
+    }
+
+    public void setiDate(LocalDate iDate)
+    {
+        this.iDate = iDate;
+    }
+
+    public String getiOccurrence()
+    {
+        return iOccurrence;
+    }
+
+    public void setiOccurrence(String iOccurrence)
+    {
+        this.iOccurrence = iOccurrence;
+    }
+    
+    public double getpCheck()
+    {
+        return pCheck;
+    }
+
+    public void setpCheck(double pCheck)
+    {
+        this.pCheck = pCheck;
+    }
+}

@@ -1,0 +1,253 @@
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author jerjo
+ */
+public class DataIO
+{
+    //Constants
+    private final String CONNECTION_STRING = "jdbc:mysql://localhost:3306/budget";
+    private final String USER_NAME = "root";
+    private final String PASSWORD = "@Biys2s3Wnew";
+    
+    public void addBill(Bill bill) throws SQLException, ClassNotFoundException
+    {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        String sqlStr = "INSERT INTO bills (BillID, BillName, DueDate, Occurrence, Amount) VALUES (?, ?, ?, ?, ?)";
+        PreparedStatement pstmt = conn.prepareStatement (sqlStr);
+        pstmt.setInt(1, bill.getBillID());
+        pstmt.setString(2, bill.getbName());
+        pstmt.setObject(3, bill.getbDate());
+        pstmt.setString(4, bill.getbOccurrence());
+        pstmt.setDouble(5, bill.getbAmount());
+        
+        pstmt.execute();
+        
+        conn.close();
+    }
+    
+    public void addIncome(Income income) throws SQLException, ClassNotFoundException
+    {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        String sqlStr = "INSERT INTO income (IncomeID, IncomeName, PayDate, Occurrence, IncomeAmount, PayCheck) VALUES (?, ?, ?, ?, ?, ?)";
+        PreparedStatement pstmt = conn.prepareStatement (sqlStr);
+        pstmt.setInt(1, income.getIncomeID());
+        pstmt.setString(2, income.getiName());
+        pstmt.setObject(3, income.getiDate());
+        pstmt.setString(4, income.getiOccurrence());
+        pstmt.setDouble(5, income.getiAmount());
+        pstmt.setDouble(6, income.getpCheck());
+        
+        pstmt.execute();
+        
+        conn.close();
+    }
+    
+    public void updateBill(Bill bill, Bill newBill) throws SQLException
+    {
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING,
+                USER_NAME, PASSWORD);
+
+        // update the record
+        String SQL = "UPDATE bills SET BillName=?, DueDate=?, Occurrence=?, Amount=? WHERE BillID = ?";
+        PreparedStatement pstmt = conn.prepareStatement(SQL);
+        pstmt.setString(1, newBill.getbName());
+        pstmt.setObject(2, newBill.getbDate());
+        pstmt.setString(3, newBill.getbOccurrence());
+        pstmt.setDouble(4, newBill.getbAmount());
+        pstmt.setInt(5, bill.getBillID());
+        pstmt.executeUpdate();
+
+        // close the database connection
+        conn.close();
+    }
+    
+    public void updateIncome(Income income, Income newIncome) throws SQLException
+    {
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING,
+                USER_NAME, PASSWORD);
+
+        // update the record
+        String SQL = "UPDATE income SET IncomeName=?, PayDate=?, Occurrence=?, IncomeAmount=?, PayCheck=? WHERE IncomeID = ?";
+        PreparedStatement pstmt = conn.prepareStatement(SQL);
+        pstmt.setString(1, newIncome.getiName());
+        pstmt.setObject(2, newIncome.getiDate());
+        pstmt.setString(3, newIncome.getiOccurrence());
+        pstmt.setDouble(4, newIncome.getiAmount());
+        pstmt.setDouble(5, newIncome.getpCheck());
+        pstmt.setInt(6, income.getIncomeID());
+        pstmt.executeUpdate();
+
+        // close the database connection
+        conn.close();
+    }
+    
+    public void deleteBill(int billID) throws SQLException
+    {
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING,
+                USER_NAME, PASSWORD);
+
+        // delete the record
+        String SQL = "DELETE FROM bills WHERE BillID = ?";
+        PreparedStatement pstmt = conn.prepareStatement(SQL);
+        pstmt.setInt(1, billID);
+        pstmt.execute();
+
+        // close the database connection
+        conn.close();
+    }
+    
+    public void deleteIncome(int incomeID) throws SQLException
+    {
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING,
+                USER_NAME, PASSWORD);
+
+        // delete the record
+        String SQL = "DELETE FROM income WHERE incomeID = ?";
+        PreparedStatement pstmt = conn.prepareStatement(SQL);
+        pstmt.setInt(1, incomeID);
+        pstmt.execute();
+
+        // close the database connection
+        conn.close();
+    }
+    
+    public double sumBills() throws SQLException, ClassNotFoundException
+    {
+        double bTotal = 0;
+        
+        //Check for the driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        // get the sum of bill amounts
+        String SQL = "SELECT SUM(Amount) FROM bills";
+        Statement pstmt = conn.createStatement();
+        ResultSet rs = pstmt.executeQuery(SQL);
+        
+        if(rs.next())
+        bTotal = rs.getDouble(1);
+        
+        // close the database connection
+        conn.close();
+        
+        return bTotal;
+    }
+    
+    public double sumIncome() throws SQLException, ClassNotFoundException
+    {
+        double iTotal = 0;
+        
+        //Check for the driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        // connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        // get the sum of bill amounts
+        String SQL = "SELECT SUM(IncomeAmount) FROM income";
+        Statement pstmt = conn.createStatement();
+        ResultSet rs = pstmt.executeQuery(SQL);
+        
+        if(rs.next())
+        iTotal = rs.getDouble(1);
+        
+        // close the database connection
+        conn.close();
+        
+        return iTotal;
+    }
+    
+    public ArrayList<Bill> getAllBills() throws ClassNotFoundException, SQLException
+    {
+        //Create an empty ArrayList
+        ArrayList<Bill> list = new ArrayList<Bill>();
+        
+        //Check for the driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        //Connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        //Get records from the database
+        String strSQL = "SELECT * FROM bills";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(strSQL);
+        
+        while(rs.next())
+        {
+            int billID = rs.getInt(1);
+            String billName = rs.getString(2);
+            LocalDate dueDate = LocalDate.parse(rs.getString(3));
+            String occurrence = rs.getString(4);
+            double amount = rs.getDouble(5);
+            
+            Bill bill = new Bill(billID, billName, amount, dueDate, occurrence);
+            
+            list.add(bill);
+        }
+        
+        //Close connection to the database
+        conn.close();
+        
+        //Return the ArrayList
+        return list;
+    }
+    
+    public ArrayList<Income> getAllIncome() throws ClassNotFoundException, SQLException
+    {
+        //Create an empty ArrayList
+        ArrayList<Income> list = new ArrayList<Income>();
+        
+        //Check for the driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        //Connect to the database
+        Connection conn = DriverManager.getConnection(CONNECTION_STRING, USER_NAME, PASSWORD);
+        
+        //Get records from the database
+        String strSQL = "SELECT * FROM income";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(strSQL);
+        
+        while(rs.next())
+        {
+            int incomeID = rs.getInt(1);
+            String iName = rs.getString(2);
+            LocalDate payDate = LocalDate.parse(rs.getString(3));
+            String occurrence = rs.getString(4);
+            double iamount = rs.getDouble(5);
+            double pCheck = rs.getDouble(6);
+            
+            Income income = new Income(incomeID, iName, iamount, payDate, occurrence, pCheck);
+            
+            list.add(income);
+        }
+        
+        //Close connection to the database
+        conn.close();
+        
+        //Return the ArrayList
+        return list;
+    }
+}

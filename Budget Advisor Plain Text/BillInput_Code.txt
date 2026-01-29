@@ -1,0 +1,101 @@
+
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author jerjo
+ */
+public class Bill
+{
+    //Attributes
+    private int billID;
+    private String bName;
+    private double bAmount;
+    private LocalDate bDate;
+    private String bOccurrence;
+    
+    //Constructors
+    public Bill()
+    {
+        billID = 0;
+        bName = "Unknown";
+        bAmount = 0.0;
+        bDate = null;
+        bOccurrence = "";
+    }
+    
+    public Bill(int billID, String bName, double bAmount, LocalDate bDate, String bOccurrence)
+    {
+        this.billID = billID;
+        this.bName = bName;
+        this.bAmount = bAmount;
+        this.bDate = bDate;
+        this.bOccurrence = bOccurrence;
+    }
+    
+    //Behaviors
+    @Override
+    public String toString()
+    {
+        return bName;   //Only show the cusotmer's name
+    }
+    
+    //Getters and Setters
+
+    public int getBillID()
+    {
+        return billID;
+    }
+
+    public void setBillID(int billID)
+    {
+        this.billID = billID;
+    }
+
+    public String getbName()
+    {
+        return bName;
+    }
+
+    public void setbName(String bName)
+    {
+        this.bName = bName;
+    }
+
+    public double getbAmount()
+    {
+        return bAmount;
+    }
+
+    public void setbAmount(double bAmount)
+    {
+        this.bAmount = bAmount;
+    }
+
+    public LocalDate getbDate()
+    {
+        return bDate;
+    }
+
+    public void setbDate(LocalDate bDate)
+    {
+        this.bDate = bDate;
+    }
+
+    public String getbOccurrence()
+    {
+        return bOccurrence;
+    }
+
+    public void setbOccurrence(String bOccurrence)
+    {
+        this.bOccurrence = bOccurrence;
+    }
+}
